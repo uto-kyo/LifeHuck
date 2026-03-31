@@ -1,39 +1,46 @@
-# ライフハック統合ツール
+# 統合ライフハックツール
 
-大学生向けの SPA（シングルページアプリケーション）型 統合ライフハックツールです。
+大学生向けの SPA 型統合ライフハックツールです。
 
-## 機能一覧
+## 機能
 - 晩御飯献立ルーレット
-- タスク＆リマインドカレンダー
-- 留年回避 時間割マネージャー
 - CYBER PONG AI ミニゲーム
-- 設定画面（サンプル）
-
-## フォルダ構成
-- `index.html`
-- `main.js`
-- `style.css`
-- `README.md`
-- `features/`
-  - `dinner_roulette.html`
-  - `calendar.html`
-  - `timetable_tool.html`
-  - `minigame.html`
-  - `settings.html`
+- 留年回避 時間割マネージャー
+- タスク＆リマインダーカレンダー
+- 設定画面
 
 ## 実行方法
-`main.js` は `fetch()` で `features/*.html` を読み込むため、ローカルファイル直開きではなく Live Server などのローカルサーバーで実行してください。
+ローカルサーバーで起動してください。例: Live Server
 
-## カレンダー機能の保存キー
-- `calendar_tasks_v1`: タスク本体
-- `calendar_ui_state_v1`: 表示中の年月などの UI 状態
-- `calendar_notification_state_v1`: 通知重複防止や既読管理
+## ディレクトリ構成
+- index.html
+- main.js
+- style.css
+- manifest.webmanifest
+- sw.js
+- features/
+  - dinner_roulette.html
+  - minigame.html
+  - timetable_tool.html
+  - calendar.html
+  - settings.html
 
-## 通知仕様
-- 本日タスクはカレンダー画面読込時に画面内通知します。
-- ブラウザ通知は許可済みの場合に送信します。
-- 周期リマインダーは既定で2時間ごとです。
-- 「行った」を押すと、その時刻から次の周期カウントを再開します。
+## localStorage 主キー
+- selectedFeature
+- lastDinnerMain / lastDinnerNutrition
+- lastLimitBreakTime
+- cyberPongAIData
+- timetable_categories / timetable_subjects / timetable_settings
+- calendar_tasks_v1
+- calendar_ui_state_v1
+- calendar_notification_state_v1
 
-## 制約
-ブラウザの通常ページのみで構成しているため、周期通知はページを開いている間に動作します。完全なバックグラウンド通知まで必要な場合は Service Worker / Push API への拡張が必要です。
+## 通知について
+Service Worker と Push 受信口は実装済みです。
+ただし、実際の Web Push の完全なバックグラウンド配信には Push サーバー実装と VAPID 鍵が必要です。
+現状コードでは以下を提供します。
+- Service Worker 登録
+- Push イベント受信ハンドラ
+- 通知クリックでの復帰
+- アプリ起動中のリマインド判定
+- Service Worker 経由の通知表示

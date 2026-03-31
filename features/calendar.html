@@ -1,26 +1,45 @@
 <style>
-    .calendar-wrapper {
-        width: min(1100px, 100%);
+    .calendar-feature {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .calendar-shell {
+        width: 100%;
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        padding: 22px;
         margin: 0 auto;
-        background: #ffffff;
-        border-radius: 20px;
-        box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
-        padding: 24px;
+    }
+
+    .calendar-shell.layout-auto {
+        max-width: 1180px;
+    }
+
+    .calendar-shell.layout-desktop {
+        max-width: 1180px;
+        min-width: 1100px;
+    }
+
+    .calendar-shell.layout-mobile {
+        max-width: 390px;
     }
 
     .calendar-topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 18px;
+        gap: 12px;
         flex-wrap: wrap;
+        margin-bottom: 18px;
     }
 
     .calendar-title-block h2 {
         margin: 0;
-        color: #1f2937;
-        font-size: 1.5rem;
+        font-size: 1.6rem;
+        color: #253245;
     }
 
     .calendar-title-block p {
@@ -29,176 +48,79 @@
         font-size: 0.95rem;
     }
 
-    .calendar-actions {
+    .calendar-chip-row {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
+        align-items: center;
     }
 
-    .calendar-btn {
+    .calendar-chip,
+    .calendar-segment button,
+    .calendar-btn,
+    .calendar-form button {
         border: none;
-        border-radius: 10px;
-        padding: 10px 14px;
+        border-radius: 999px;
         font-weight: 700;
         cursor: pointer;
-        transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .calendar-btn:hover {
-        transform: translateY(-1px);
+    .calendar-chip {
+        background: #fff7ed;
+        color: #c2410c;
+        padding: 8px 12px;
     }
 
-    .calendar-btn.primary {
-        background: #ff7043;
+    .calendar-segment {
+        display: inline-flex;
+        background: #eef2ff;
+        border-radius: 999px;
+        padding: 4px;
+        gap: 4px;
+    }
+
+    .calendar-segment button {
+        background: transparent;
+        color: #475569;
+        padding: 8px 12px;
+        min-width: 60px;
+    }
+
+    .calendar-segment button.active {
+        background: #4f46e5;
         color: #fff;
     }
 
-    .calendar-btn.secondary {
-        background: #eef2ff;
-        color: #374151;
+    .calendar-banner {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 16px;
+        background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+        border: 1px solid #fed7aa;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
     }
 
-    .calendar-btn.danger {
-        background: #fee2e2;
-        color: #b91c1c;
+    .calendar-banner strong {
+        color: #9a3412;
     }
 
-    .calendar-btn.success {
-        background: #dcfce7;
-        color: #166534;
-    }
-
-    .calendar-dashboard {
+    .calendar-board {
         display: grid;
-        grid-template-columns: 320px 1fr;
+        grid-template-columns: 1.5fr 1fr;
         gap: 18px;
         align-items: start;
     }
 
-    .calendar-panel {
+    .calendar-main,
+    .calendar-side {
         background: #f8fafc;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
         padding: 16px;
-    }
-
-    .calendar-panel h3 {
-        margin: 0 0 12px;
-        font-size: 1.05rem;
-        color: #1f2937;
-    }
-
-    .today-summary {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .summary-card {
-        background: #fff;
-        border-radius: 12px;
-        border: 1px solid #e5e7eb;
-        padding: 12px;
-    }
-
-    .summary-date {
-        font-size: 0.9rem;
-        color: #6b7280;
-        margin-bottom: 6px;
-    }
-
-    .summary-hero {
-        font-size: 1.1rem;
-        font-weight: 800;
-        color: #111827;
-    }
-
-    .summary-meta {
-        margin-top: 8px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        font-size: 0.82rem;
-    }
-
-    .summary-pill {
-        padding: 5px 8px;
-        border-radius: 999px;
-        background: #eef2ff;
-        color: #4338ca;
-        font-weight: 700;
-    }
-
-    .notification-banner {
-        display: none;
-        margin-bottom: 14px;
-        padding: 12px 14px;
-        border-radius: 12px;
-        background: #fff7ed;
-        border: 1px solid #fdba74;
-        color: #9a3412;
-        font-size: 0.95rem;
-    }
-
-    .notification-banner.show {
-        display: block;
-    }
-
-    .notification-list,
-    .task-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .task-item {
-        background: #fff;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .task-item-header {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        align-items: flex-start;
-    }
-
-    .task-title {
-        font-weight: 800;
-        color: #111827;
-        line-height: 1.4;
-    }
-
-    .task-body {
-        font-size: 0.9rem;
-        color: #4b5563;
-        line-height: 1.5;
-    }
-
-    .task-controls {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .task-chip {
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 4px 8px;
-        border-radius: 999px;
-        background: #f3f4f6;
-        color: #374151;
-    }
-
-    .calendar-main {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
     }
 
     .calendar-nav {
@@ -206,156 +128,214 @@
         justify-content: space-between;
         align-items: center;
         gap: 10px;
-        flex-wrap: wrap;
+        margin-bottom: 14px;
     }
 
-    .calendar-nav-left,
-    .calendar-nav-right {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .calendar-month-title {
+    .calendar-nav-title {
         font-size: 1.2rem;
         font-weight: 800;
-        color: #111827;
-        min-width: 180px;
+        color: #1e293b;
     }
 
+    .calendar-btn {
+        background: #4f46e5;
+        color: white;
+        padding: 10px 14px;
+    }
+
+    .calendar-btn.secondary {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .calendar-btn.ghost {
+        background: transparent;
+        color: #475569;
+        border: 1px solid #cbd5e1;
+    }
+
+    .calendar-weekdays,
     .calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, minmax(0, 1fr));
         gap: 8px;
     }
 
-    .calendar-weekday,
-    .calendar-day {
-        border-radius: 14px;
-        min-height: 110px;
-        padding: 10px;
+    .calendar-weekdays {
+        margin-bottom: 8px;
     }
 
-    .calendar-weekday {
-        background: #f1f5f9;
-        font-weight: 800;
-        color: #475569;
+    .calendar-weekdays div {
         text-align: center;
-        min-height: auto;
-        padding: 12px 8px;
+        font-size: 0.84rem;
+        color: #64748b;
+        font-weight: 700;
+        padding: 6px 0;
     }
 
     .calendar-day {
         background: #fff;
-        border: 1px solid #e5e7eb;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        min-height: 112px;
+        padding: 10px;
+        cursor: pointer;
         display: flex;
         flex-direction: column;
         gap: 8px;
-        cursor: pointer;
-        transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
     }
 
     .calendar-day:hover {
         transform: translateY(-1px);
-        border-color: #fb923c;
-        box-shadow: 0 8px 18px rgba(251, 146, 60, 0.12);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
-    .calendar-day.outside {
+    .calendar-day.is-outside {
+        opacity: .45;
         background: #f8fafc;
-        color: #94a3b8;
     }
 
-    .calendar-day.today {
-        border: 2px solid #ff7043;
-        background: #fff7ed;
+    .calendar-day.is-today {
+        border-color: #f97316;
+        box-shadow: inset 0 0 0 1px #fdba74;
     }
 
-    .calendar-day.selected {
-        border: 2px solid #2563eb;
-        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
+    .calendar-day.is-selected {
+        border-color: #4f46e5;
+        box-shadow: inset 0 0 0 1px #818cf8;
     }
 
-    .day-head {
+    .calendar-day-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
+    }
+
+    .calendar-day-number {
         font-weight: 800;
-        color: #1f2937;
+        color: #0f172a;
     }
 
-    .day-count {
-        font-size: 0.74rem;
-        padding: 4px 6px;
+    .calendar-count {
+        font-size: .75rem;
+        color: #4f46e5;
+        background: #eef2ff;
+        padding: 3px 7px;
         border-radius: 999px;
-        background: #ede9fe;
-        color: #5b21b6;
     }
 
-    .day-preview {
+    .calendar-preview-list {
         display: flex;
         flex-direction: column;
         gap: 6px;
         overflow: hidden;
     }
 
-    .day-task-mini {
-        font-size: 0.78rem;
-        line-height: 1.35;
-        padding: 6px 8px;
-        border-radius: 10px;
+    .calendar-preview-item {
+        font-size: .78rem;
+        line-height: 1.25;
         background: #f8fafc;
-        border-left: 4px solid #60a5fa;
+        border-left: 4px solid #fb923c;
+        border-radius: 8px;
+        padding: 6px 8px;
         color: #334155;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
     }
 
-    .calendar-modal {
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.55);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        z-index: 2500;
+    .calendar-side h3,
+    .calendar-side h4 {
+        margin: 0 0 10px;
+        color: #1e293b;
     }
 
-    .calendar-modal.show {
-        display: flex;
-    }
-
-    .calendar-modal-content {
-        width: min(760px, 100%);
-        max-height: 90vh;
-        overflow-y: auto;
-        background: #fff;
-        border-radius: 18px;
-        padding: 20px;
-        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
-    }
-
-    .calendar-modal-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
+    .calendar-date-label {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #4f46e5;
         margin-bottom: 14px;
     }
 
-    .calendar-modal-top h3 {
-        margin: 0;
-        color: #111827;
+    .calendar-task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .calendar-task-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 12px;
+    }
+
+    .calendar-task-card.auto-generated {
+        border-left: 5px solid #0ea5e9;
+    }
+
+    .calendar-task-card.reminder-due {
+        border-left: 5px solid #f97316;
+    }
+
+    .calendar-task-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .calendar-task-title {
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .calendar-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .calendar-meta span {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: .74rem;
+        padding: 4px 8px;
+        border-radius: 999px;
+    }
+
+    .calendar-task-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+
+    .calendar-task-actions button {
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        padding: 8px 10px;
+    }
+
+    .btn-done { background: #dcfce7; color: #166534; }
+    .btn-edit { background: #e0e7ff; color: #3730a3; }
+    .btn-delete { background: #fee2e2; color: #991b1b; }
+
+    .calendar-form {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 14px;
     }
 
     .calendar-form-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        gap: 12px;
     }
 
     .calendar-form-group {
@@ -368,918 +348,782 @@
         grid-column: 1 / -1;
     }
 
-    .calendar-form-group label {
+    .calendar-form label {
+        font-size: .9rem;
         font-weight: 700;
-        color: #374151;
-        font-size: 0.92rem;
+        color: #334155;
     }
 
-    .calendar-form-group input,
-    .calendar-form-group textarea,
-    .calendar-form-group select {
+    .calendar-form input,
+    .calendar-form select,
+    .calendar-form textarea {
         width: 100%;
-        border: 1px solid #d1d5db;
-        border-radius: 10px;
         padding: 10px 12px;
-        font: inherit;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        font-size: .94rem;
+        font-family: inherit;
         background: #fff;
     }
 
-    .calendar-form-group textarea {
-        min-height: 90px;
+    .calendar-form textarea {
+        min-height: 80px;
         resize: vertical;
     }
 
-    .calendar-inline {
+    .calendar-form-actions {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
-        align-items: center;
+        margin-top: 14px;
     }
 
-    .calendar-inline label {
-        font-weight: 600;
-        color: #4b5563;
-        font-size: 0.86rem;
+    .calendar-empty {
+        font-size: .92rem;
+        color: #64748b;
+        padding: 12px;
+        background: #fff;
+        border: 1px dashed #cbd5e1;
+        border-radius: 12px;
     }
 
-    .calendar-muted {
-        color: #6b7280;
-        font-size: 0.84rem;
+    .calendar-note {
+        margin-top: 14px;
+        font-size: .82rem;
+        color: #64748b;
         line-height: 1.5;
     }
 
-    .empty-note {
-        color: #6b7280;
-        font-size: 0.92rem;
-        background: #fff;
-        border: 1px dashed #d1d5db;
-        border-radius: 12px;
-        padding: 12px;
-    }
+    @media (max-width: 1000px) {
+        .calendar-shell.layout-auto,
+        .calendar-shell.layout-desktop {
+            max-width: 100%;
+            min-width: 0;
+        }
 
-    @media (max-width: 960px) {
-        .calendar-dashboard {
+        .calendar-board {
             grid-template-columns: 1fr;
         }
     }
 
-    @media (max-width: 720px) {
-        .calendar-wrapper {
-            padding: 16px;
-            border-radius: 14px;
+    @media (max-width: 640px) {
+        .calendar-shell {
+            padding: 14px;
+            border-radius: 16px;
+        }
+
+        .calendar-form-grid,
+        .calendar-weekdays,
+        .calendar-grid {
+            gap: 6px;
+        }
+
+        .calendar-day {
+            min-height: 94px;
+            padding: 8px;
         }
 
         .calendar-form-grid {
             grid-template-columns: 1fr;
         }
-
-        .calendar-grid {
-            gap: 6px;
-        }
-
-        .calendar-weekday,
-        .calendar-day {
-            min-height: 92px;
-            padding: 8px;
-            border-radius: 12px;
-        }
-
-        .day-task-mini {
-            font-size: 0.72rem;
-            padding: 4px 6px;
-        }
-    }
-
-    @media (max-width: 560px) {
-        .calendar-weekday {
-            font-size: 0.78rem;
-            padding: 8px 4px;
-        }
-
-        .calendar-day {
-            min-height: 84px;
-        }
-
-        .day-head {
-            font-size: 0.88rem;
-        }
-
-        .day-task-mini:nth-child(n+3) {
-            display: none;
-        }
-
-        .calendar-modal-content {
-            padding: 16px;
-        }
     }
 </style>
 
-<div class="calendar-wrapper">
-    <div id="calendarBanner" class="notification-banner"></div>
-
-    <div class="calendar-topbar">
-        <div class="calendar-title-block">
-            <h2>タスク＆リマインドカレンダー</h2>
-            <p>本日の予定確認、日付タップで追加・編集、周期リマインドを一画面で管理</p>
-        </div>
-        <div class="calendar-actions">
-            <button class="calendar-btn secondary" id="calendarNotifyPermissionBtn">通知を有効化</button>
-            <button class="calendar-btn primary" id="calendarQuickAddBtn">今日に追加</button>
-        </div>
-    </div>
-
-    <div class="calendar-dashboard">
-        <aside class="calendar-panel">
-            <div class="today-summary">
-                <div class="summary-card">
-                    <div class="summary-date" id="todayDateLabel">-</div>
-                    <div class="summary-hero" id="todayHeroText">本日の予定を集計中...</div>
-                    <div class="summary-meta" id="todayMeta"></div>
-                </div>
-
-                <div>
-                    <h3>本日のタスク</h3>
-                    <div id="todayTaskList" class="task-list"></div>
-                </div>
-
-                <div>
-                    <h3>リマインド待ち</h3>
-                    <div id="dueReminderList" class="notification-list"></div>
+<div class="calendar-feature">
+    <div class="calendar-shell layout-auto" id="calendarShell">
+        <div class="calendar-topbar">
+            <div class="calendar-title-block">
+                <h2>タスク＆リマインダーカレンダー</h2>
+                <p>当日タスク通知、周期リマインド、時間割連携に対応</p>
+            </div>
+            <div class="calendar-chip-row">
+                <span class="calendar-chip" id="todaySummaryChip">本日の予定を集計中...</span>
+                <div class="calendar-segment" id="layoutSwitcher">
+                    <button type="button" data-layout="auto" class="active">Auto</button>
+                    <button type="button" data-layout="desktop">PC</button>
+                    <button type="button" data-layout="mobile">SP</button>
                 </div>
             </div>
-        </aside>
+        </div>
 
-        <section class="calendar-main">
-            <div class="calendar-panel">
+        <div class="calendar-banner">
+            <div>
+                <strong id="calendarBannerTitle">本日のタスクを確認中...</strong>
+                <div id="calendarBannerBody">通知設定と時間割連携を含めて読み込みます。</div>
+            </div>
+            <div class="calendar-chip-row">
+                <button class="calendar-btn secondary" id="enableNotificationBtn" type="button">通知 / Push設定</button>
+                <button class="calendar-btn ghost" id="testNotificationBtn" type="button">通知テスト</button>
+            </div>
+        </div>
+
+        <div class="calendar-board">
+            <section class="calendar-main">
                 <div class="calendar-nav">
-                    <div class="calendar-nav-left">
-                        <button class="calendar-btn secondary" id="calendarPrevBtn">◀ 前月</button>
-                        <button class="calendar-btn secondary" id="calendarTodayBtn">今日</button>
-                        <button class="calendar-btn secondary" id="calendarNextBtn">次月 ▶</button>
+                    <div class="calendar-chip-row">
+                        <button class="calendar-btn secondary" type="button" id="prevMonthBtn">◀</button>
+                        <div class="calendar-nav-title" id="calendarMonthLabel"></div>
+                        <button class="calendar-btn secondary" type="button" id="nextMonthBtn">▶</button>
                     </div>
-                    <div class="calendar-nav-right">
-                        <div class="calendar-month-title" id="calendarMonthTitle"></div>
-                    </div>
+                    <button class="calendar-btn ghost" type="button" id="backToTodayBtn">今日へ戻る</button>
                 </div>
-            </div>
-
-            <div class="calendar-panel">
+                <div class="calendar-weekdays">
+                    <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+                </div>
                 <div class="calendar-grid" id="calendarGrid"></div>
-            </div>
-        </section>
-    </div>
-</div>
+            </section>
 
-<div class="calendar-modal" id="calendarTaskModal">
-    <div class="calendar-modal-content">
-        <div class="calendar-modal-top">
-            <h3 id="calendarModalTitle">タスクを追加</h3>
-            <button class="calendar-btn secondary" id="calendarModalCloseBtn">閉じる</button>
-        </div>
+            <aside class="calendar-side">
+                <h3>選択日タスク</h3>
+                <div class="calendar-date-label" id="selectedDateLabel"></div>
+                <div class="calendar-task-list" id="selectedTaskList"></div>
 
-        <div style="margin-bottom:14px;">
-            <strong id="calendarSelectedDateLabel">-</strong>
-            <div class="calendar-muted">選択日付に対してタスクを作成・編集できます。</div>
-        </div>
-
-        <div style="margin-bottom:18px;">
-            <h3 style="font-size:1rem; margin-bottom:10px;">この日の登録内容</h3>
-            <div id="calendarSelectedTaskList" class="task-list"></div>
-        </div>
-
-        <form id="calendarTaskForm">
-            <input type="hidden" id="calendarTaskId">
-            <div class="calendar-form-grid">
-                <div class="calendar-form-group full">
-                    <label for="calendarTaskTitle">タスク名</label>
-                    <input id="calendarTaskTitle" type="text" placeholder="例：筋トレ、レポート提出、薬を飲む" required>
-                </div>
-
-                <div class="calendar-form-group full">
-                    <label for="calendarTaskMemo">メモ</label>
-                    <textarea id="calendarTaskMemo" placeholder="補足、場所、持ち物など"></textarea>
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskDate">対象日</label>
-                    <input id="calendarTaskDate" type="date" required>
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskTime">時刻（任意）</label>
-                    <input id="calendarTaskTime" type="time">
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskRecurrence">周期</label>
-                    <select id="calendarTaskRecurrence">
-                        <option value="none">なし（単発）</option>
-                        <option value="daily">毎日</option>
-                        <option value="weekly">毎週</option>
-                        <option value="monthly">毎月</option>
-                        <option value="custom_days">n日ごと</option>
-                    </select>
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskIntervalDays">周期日数（n日ごと用）</label>
-                    <input id="calendarTaskIntervalDays" type="number" min="1" value="1">
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskReminderHours">リマインド頻度（時間）</label>
-                    <input id="calendarTaskReminderHours" type="number" min="1" value="2" required>
-                </div>
-
-                <div class="calendar-form-group">
-                    <label for="calendarTaskReminderText">リマインド内容</label>
-                    <input id="calendarTaskReminderText" type="text" placeholder="例：水分補給しよう、姿勢を直そう">
-                </div>
-
-                <div class="calendar-form-group full">
-                    <div class="calendar-inline">
-                        <label><input type="checkbox" id="calendarTaskReminderEnabled" checked> リマインドを有効化</label>
-                        <label><input type="checkbox" id="calendarTaskCompleted"> このタスクを完了済みにする</label>
+                <h4 id="formTitle">タスクを追加</h4>
+                <form class="calendar-form" id="taskForm">
+                    <div class="calendar-form-grid">
+                        <div class="calendar-form-group full">
+                            <label for="taskTitle">タイトル</label>
+                            <input id="taskTitle" required placeholder="例: レポート提出 / 買い出し / 朝ストレッチ">
+                        </div>
+                        <div class="calendar-form-group full">
+                            <label for="taskDescription">メモ</label>
+                            <textarea id="taskDescription" placeholder="補足・持ち物・教室など"></textarea>
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskDate">日付</label>
+                            <input id="taskDate" type="date" required>
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskTime">時刻</label>
+                            <input id="taskTime" type="time">
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskRecurrence">周期</label>
+                            <select id="taskRecurrence">
+                                <option value="none">単発</option>
+                                <option value="daily">毎日</option>
+                                <option value="weekly">毎週</option>
+                                <option value="monthly">毎月</option>
+                                <option value="interval">n日ごと</option>
+                            </select>
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskIntervalDays">n日ごと</label>
+                            <input id="taskIntervalDays" type="number" min="1" value="1">
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskReminderEnabled">リマインド</label>
+                            <select id="taskReminderEnabled">
+                                <option value="on">有効</option>
+                                <option value="off">無効</option>
+                            </select>
+                        </div>
+                        <div class="calendar-form-group">
+                            <label for="taskReminderEveryHours">頻度（時間）</label>
+                            <input id="taskReminderEveryHours" type="number" min="1" value="2">
+                        </div>
                     </div>
-                    <div class="calendar-muted">
-                        初期値は2時間ごとです。「行った」を押すと、その時点から次回周期を再計算します。
+                    <div class="calendar-form-actions">
+                        <button class="calendar-btn" type="submit" id="saveTaskBtn">保存</button>
+                        <button class="calendar-btn secondary" type="button" id="resetTaskBtn">フォーム初期化</button>
                     </div>
+                </form>
+                <div class="calendar-note">
+                    Service Worker と Push 受信口を組み込んでいます。完全な Web Push 配信には別途サーバー実装が必要です。現状は、アプリ起動中の周期判定と Service Worker 経由通知までを動作対象にしています。
                 </div>
-            </div>
-
-            <div class="calendar-inline" style="margin-top:18px; justify-content:space-between;">
-                <div class="calendar-inline">
-                    <button type="submit" class="calendar-btn primary">保存</button>
-                    <button type="button" class="calendar-btn secondary" id="calendarFormResetBtn">新規入力に戻す</button>
-                </div>
-                <button type="button" class="calendar-btn danger" id="calendarDeleteBtn"
-                    style="display:none;">このタスクを削除</button>
-            </div>
-        </form>
+            </aside>
+        </div>
     </div>
 </div>
 
 <script>
-    (function () {
-        const STORAGE_KEY = 'calendar_tasks_v1';
-        const UI_KEY = 'calendar_ui_state_v1';
-        const NOTIFICATION_STATE_KEY = 'calendar_notification_state_v1';
-        const REMINDER_CHECK_MS = 60 * 1000;
+(function () {
+    const STORAGE_TASKS = 'calendar_tasks_v1';
+    const STORAGE_UI = 'calendar_ui_state_v1';
+    const STORAGE_NOTI = 'calendar_notification_state_v1';
+    const TIMETABLE_SUBJECTS_KEY = 'timetable_subjects';
+    const TIMETABLE_SETTINGS_KEY = 'timetable_settings';
+    const DAYS = ['日', '月', '火', '水', '木', '金', '土'];
+    const PERIOD_TO_TIME = {
+        1: { start: '09:00', end: '10:30' },
+        2: { start: '10:40', end: '12:10' },
+        3: { start: '13:00', end: '14:30' },
+        4: { start: '14:40', end: '16:10' },
+        5: { start: '16:20', end: '17:50' }
+    };
 
-        const now = new Date();
-        const todayStr = formatDateLocal(now);
-
-        const els = {
-            banner: document.getElementById('calendarBanner'),
-            monthTitle: document.getElementById('calendarMonthTitle'),
-            grid: document.getElementById('calendarGrid'),
-            todayDateLabel: document.getElementById('todayDateLabel'),
-            todayHeroText: document.getElementById('todayHeroText'),
-            todayMeta: document.getElementById('todayMeta'),
-            todayTaskList: document.getElementById('todayTaskList'),
-            dueReminderList: document.getElementById('dueReminderList'),
-            quickAddBtn: document.getElementById('calendarQuickAddBtn'),
-            notifyBtn: document.getElementById('calendarNotifyPermissionBtn'),
-            prevBtn: document.getElementById('calendarPrevBtn'),
-            nextBtn: document.getElementById('calendarNextBtn'),
-            todayBtn: document.getElementById('calendarTodayBtn'),
-            modal: document.getElementById('calendarTaskModal'),
-            modalTitle: document.getElementById('calendarModalTitle'),
-            modalCloseBtn: document.getElementById('calendarModalCloseBtn'),
-            selectedDateLabel: document.getElementById('calendarSelectedDateLabel'),
-            selectedTaskList: document.getElementById('calendarSelectedTaskList'),
-            form: document.getElementById('calendarTaskForm'),
-            deleteBtn: document.getElementById('calendarDeleteBtn'),
-            resetBtn: document.getElementById('calendarFormResetBtn'),
-            taskId: document.getElementById('calendarTaskId'),
-            taskTitle: document.getElementById('calendarTaskTitle'),
-            taskMemo: document.getElementById('calendarTaskMemo'),
-            taskDate: document.getElementById('calendarTaskDate'),
-            taskTime: document.getElementById('calendarTaskTime'),
-            recurrence: document.getElementById('calendarTaskRecurrence'),
-            intervalDays: document.getElementById('calendarTaskIntervalDays'),
-            reminderHours: document.getElementById('calendarTaskReminderHours'),
-            reminderText: document.getElementById('calendarTaskReminderText'),
-            reminderEnabled: document.getElementById('calendarTaskReminderEnabled'),
-            completed: document.getElementById('calendarTaskCompleted')
-        };
-
-        let tasks = loadTasks();
-        let notificationState = loadJson(NOTIFICATION_STATE_KEY, {});
-        let uiState = loadJson(UI_KEY, null);
-
-        const initialViewDate = uiState && uiState.viewDate ? new Date(uiState.viewDate) : new Date();
-        let currentView = new Date(initialViewDate.getFullYear(), initialViewDate.getMonth(), 1);
-        let selectedDate = uiState && uiState.selectedDate ? uiState.selectedDate : todayStr;
-
-        bindEvents();
-        updateNotifyButton();
-        refreshAll();
-        requestTodaySummaryNotification();
-        runReminderCheck();
-        const reminderTimer = setInterval(runReminderCheck, REMINDER_CHECK_MS);
-
-        window.addEventListener('beforeunload', () => clearInterval(reminderTimer));
-
-        function bindEvents() {
-            els.prevBtn.addEventListener('click', () => {
-                currentView.setMonth(currentView.getMonth() - 1);
-                saveUiState();
-                renderCalendar();
-            });
-
-            els.nextBtn.addEventListener('click', () => {
-                currentView.setMonth(currentView.getMonth() + 1);
-                saveUiState();
-                renderCalendar();
-            });
-
-            els.todayBtn.addEventListener('click', () => {
-                currentView = new Date();
-                currentView = new Date(currentView.getFullYear(), currentView.getMonth(), 1);
-                selectedDate = todayStr;
-                saveUiState();
-                refreshAll();
-            });
-
-            els.quickAddBtn.addEventListener('click', () => {
-                openModal(selectedDate || todayStr);
-                resetFormForDate(selectedDate || todayStr);
-            });
-
-            els.notifyBtn.addEventListener('click', async () => {
-                if (!('Notification' in window)) {
-                    showBanner('このブラウザは Notification API に未対応です。画面内通知のみ利用できます。');
-                    return;
-                }
-                const result = await Notification.requestPermission();
-                updateNotifyButton();
-                showBanner(result === 'granted'
-                    ? 'ブラウザ通知を有効化しました。ページを開いている間、当日通知とリマインド通知を送ります。'
-                    : 'ブラウザ通知は未許可のため、画面内通知のみ利用します。');
-            });
-
-            els.modalCloseBtn.addEventListener('click', closeModal);
-            els.modal.addEventListener('click', (event) => {
-                if (event.target === els.modal) closeModal();
-            });
-
-            els.form.addEventListener('submit', (event) => {
-                event.preventDefault();
-                saveTaskFromForm();
-            });
-
-            els.resetBtn.addEventListener('click', () => resetFormForDate(selectedDate));
-            els.deleteBtn.addEventListener('click', () => {
-                const id = els.taskId.value;
-                if (!id) return;
-                tasks = tasks.filter(task => task.id !== id);
-                persistTasks();
-                resetFormForDate(selectedDate);
-                refreshAll();
-            });
+    function safeRead(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch {
+            return fallback;
         }
+    }
 
-        function refreshAll() {
-            normalizeTasks();
-            renderCalendar();
-            renderTodayPanel();
-            renderSelectedDateTasks();
-            saveUiState();
+    const state = {
+        tasks: safeRead(STORAGE_TASKS, []),
+        ui: safeRead(STORAGE_UI, {}),
+        noti: safeRead(STORAGE_NOTI, { lastSweepAt: null }),
+        currentDate: new Date(),
+        selectedDate: null,
+        editingId: null,
+        dueTaskIds: new Set()
+    };
+
+    state.currentDate = state.ui.currentMonth ? new Date(state.ui.currentMonth) : new Date();
+    state.selectedDate = state.ui.selectedDate || formatDateLocal(new Date());
+
+    const shell = document.getElementById('calendarShell');
+    const calendarGrid = document.getElementById('calendarGrid');
+    const monthLabel = document.getElementById('calendarMonthLabel');
+    const selectedDateLabel = document.getElementById('selectedDateLabel');
+    const selectedTaskList = document.getElementById('selectedTaskList');
+    const todaySummaryChip = document.getElementById('todaySummaryChip');
+    const calendarBannerTitle = document.getElementById('calendarBannerTitle');
+    const calendarBannerBody = document.getElementById('calendarBannerBody');
+    const formTitle = document.getElementById('formTitle');
+    const taskForm = document.getElementById('taskForm');
+
+    const refs = {
+        taskTitle: document.getElementById('taskTitle'),
+        taskDescription: document.getElementById('taskDescription'),
+        taskDate: document.getElementById('taskDate'),
+        taskTime: document.getElementById('taskTime'),
+        taskRecurrence: document.getElementById('taskRecurrence'),
+        taskIntervalDays: document.getElementById('taskIntervalDays'),
+        taskReminderEnabled: document.getElementById('taskReminderEnabled'),
+        taskReminderEveryHours: document.getElementById('taskReminderEveryHours')
+    };
+
+    function persist() {
+        localStorage.setItem(STORAGE_TASKS, JSON.stringify(state.tasks));
+        localStorage.setItem(STORAGE_UI, JSON.stringify({
+            currentMonth: state.currentDate.toISOString(),
+            selectedDate: state.selectedDate,
+            layoutMode: shell.dataset.layout || 'auto'
+        }));
+        localStorage.setItem(STORAGE_NOTI, JSON.stringify(state.noti));
+    }
+
+    function uid() {
+        return `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function formatDateLocal(date) {
+        const y = date.getFullYear();
+        const m = `${date.getMonth() + 1}`.padStart(2, '0');
+        const d = `${date.getDate()}`.padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function formatDateJP(dateStr) {
+        const d = new Date(`${dateStr}T00:00:00`);
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${DAYS[d.getDay()]}）`;
+    }
+
+    function dateOnly(date) {
+        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    }
+
+    function getReminderMillis(task) {
+        return Math.max(1, Number(task.reminderEveryHours || 2)) * 60 * 60 * 1000;
+    }
+
+    function parseDateTime(task) {
+        const baseDate = task.date || formatDateLocal(new Date());
+        const time = task.time || '09:00';
+        return new Date(`${baseDate}T${time}:00`);
+    }
+
+    function startOfDayFromStr(dateStr) {
+        return new Date(`${dateStr}T00:00:00`);
+    }
+
+    function daysBetween(a, b) {
+        return Math.floor((dateOnly(b) - dateOnly(a)) / (24 * 60 * 60 * 1000));
+    }
+
+    function sameMonthDay(source, target) {
+        return source.getDate() === target.getDate();
+    }
+
+    function occursOnDate(task, dateStr) {
+        const target = startOfDayFromStr(dateStr);
+        const start = startOfDayFromStr(task.date);
+        if (target < start) return false;
+
+        switch (task.recurrence) {
+            case 'none':
+                return formatDateLocal(start) === dateStr;
+            case 'daily':
+                return true;
+            case 'weekly':
+                return start.getDay() === target.getDay();
+            case 'monthly':
+                return sameMonthDay(start, target);
+            case 'interval': {
+                const diff = daysBetween(start, target);
+                return diff >= 0 && diff % Math.max(1, Number(task.intervalDays || 1)) === 0;
+            }
+            default:
+                return formatDateLocal(start) === dateStr;
         }
+    }
 
-        function renderCalendar() {
-            const year = currentView.getFullYear();
-            const month = currentView.getMonth();
-            els.monthTitle.textContent = `${year}年 ${month + 1}月`;
-            els.grid.innerHTML = '';
+    function isReminderDue(task, now = new Date()) {
+        if (task.reminderEnabled !== true) return false;
+        if (task.completedAt) return false;
 
-            const weekLabels = ['日', '月', '火', '水', '木', '金', '土'];
-            weekLabels.forEach(label => {
-                const div = document.createElement('div');
-                div.className = 'calendar-weekday';
-                div.textContent = label;
-                els.grid.appendChild(div);
-            });
+        const baseStart = parseDateTime(task);
+        if (now < baseStart) return false;
 
-            const start = new Date(year, month, 1);
-            const startWeekday = start.getDay();
-            const firstCellDate = new Date(year, month, 1 - startWeekday);
-
-            for (let i = 0; i < 42; i++) {
-                const cellDate = new Date(firstCellDate);
-                cellDate.setDate(firstCellDate.getDate() + i);
-                const dateStr = formatDateLocal(cellDate);
-                const dayTasks = getTasksForDate(dateStr);
-                const inMonth = cellDate.getMonth() === month;
-
-                const dayEl = document.createElement('button');
-                dayEl.type = 'button';
-                dayEl.className = 'calendar-day';
-                if (!inMonth) dayEl.classList.add('outside');
-                if (dateStr === todayStr) dayEl.classList.add('today');
-                if (dateStr === selectedDate) dayEl.classList.add('selected');
-
-                const head = document.createElement('div');
-                head.className = 'day-head';
-                const num = document.createElement('span');
-                num.textContent = String(cellDate.getDate());
-                head.appendChild(num);
-
-                if (dayTasks.length > 0) {
-                    const count = document.createElement('span');
-                    count.className = 'day-count';
-                    count.textContent = `${dayTasks.length}件`;
-                    head.appendChild(count);
-                }
-
-                const preview = document.createElement('div');
-                preview.className = 'day-preview';
-                dayTasks.slice(0, 3).forEach(task => {
-                    const mini = document.createElement('div');
-                    mini.className = 'day-task-mini';
-                    mini.textContent = `${task.time ? `${task.time} ` : ''}${task.title}`;
-                    preview.appendChild(mini);
-                });
-
-                dayEl.appendChild(head);
-                dayEl.appendChild(preview);
-                dayEl.addEventListener('click', () => {
-                    selectedDate = dateStr;
-                    if (!inMonth) {
-                        currentView = new Date(cellDate.getFullYear(), cellDate.getMonth(), 1);
-                    }
-                    saveUiState();
-                    renderCalendar();
-                    openModal(dateStr);
-                    resetFormForDate(dateStr);
-                });
-                els.grid.appendChild(dayEl);
+        if (task.recurrence === 'none') {
+            if (!occursOnDate(task, formatDateLocal(now))) {
+                return false;
             }
         }
 
-        function renderTodayPanel() {
-            const todayTasks = getTasksForDate(todayStr);
-            const dueTasks = getDueReminderTasks();
+        const anchor = task.lastDoneAt ? new Date(task.lastDoneAt) : baseStart;
+        return (now - anchor) >= getReminderMillis(task);
+    }
 
-            els.todayDateLabel.textContent = formatHumanDate(new Date());
-            els.todayHeroText.textContent = todayTasks.length > 0
-                ? `本日は ${todayTasks.length} 件の予定があります`
-                : '本日の予定は未登録です';
+    function getTasksForDate(dateStr) {
+        return state.tasks
+            .filter(task => occursOnDate(task, dateStr))
+            .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+    }
 
-            const metaHtml = [
-                `<span class="summary-pill">当日タスク ${todayTasks.length}件</span>`,
-                `<span class="summary-pill">要リマインド ${dueTasks.length}件</span>`
-            ].join('');
-            els.todayMeta.innerHTML = metaHtml;
+    function getTodayTasks() {
+        return getTasksForDate(formatDateLocal(new Date()));
+    }
 
-            els.todayTaskList.innerHTML = '';
-            if (todayTasks.length === 0) {
-                els.todayTaskList.innerHTML = '<div class="empty-note">今日はまだタスクがありません。右上の「今日に追加」から登録できます。</div>';
-            } else {
-                todayTasks.forEach(task => els.todayTaskList.appendChild(createTaskCard(task, { context: 'today' })));
-            }
+    function saveTask(task) {
+        const index = state.tasks.findIndex(t => t.id === task.id);
+        if (index >= 0) state.tasks[index] = task;
+        else state.tasks.push(task);
+        persist();
+    }
 
-            els.dueReminderList.innerHTML = '';
-            if (dueTasks.length === 0) {
-                els.dueReminderList.innerHTML = '<div class="empty-note">現在、通知周期に到達しているリマインドはありません。</div>';
-            } else {
-                dueTasks.forEach(task => els.dueReminderList.appendChild(createTaskCard(task, { context: 'due' })));
-            }
+    function deleteTask(taskId) {
+        state.tasks = state.tasks.filter(task => task.id !== taskId);
+        state.dueTaskIds.delete(taskId);
+        persist();
+        renderAll();
+    }
+
+    function resetForm() {
+        state.editingId = null;
+        formTitle.textContent = 'タスクを追加';
+        refs.taskTitle.value = '';
+        refs.taskDescription.value = '';
+        refs.taskDate.value = state.selectedDate;
+        refs.taskTime.value = '';
+        refs.taskRecurrence.value = 'none';
+        refs.taskIntervalDays.value = 1;
+        refs.taskReminderEnabled.value = 'on';
+        refs.taskReminderEveryHours.value = 2;
+    }
+
+    function fillForm(task) {
+        state.editingId = task.id;
+        formTitle.textContent = 'タスクを編集';
+        refs.taskTitle.value = task.title || '';
+        refs.taskDescription.value = task.description || '';
+        refs.taskDate.value = task.date || state.selectedDate;
+        refs.taskTime.value = task.time || '';
+        refs.taskRecurrence.value = task.recurrence || 'none';
+        refs.taskIntervalDays.value = task.intervalDays || 1;
+        refs.taskReminderEnabled.value = task.reminderEnabled ? 'on' : 'off';
+        refs.taskReminderEveryHours.value = task.reminderEveryHours || 2;
+    }
+
+    function recurrenceLabel(task) {
+        switch (task.recurrence) {
+            case 'daily': return '毎日';
+            case 'weekly': return '毎週';
+            case 'monthly': return '毎月';
+            case 'interval': return `${task.intervalDays || 1}日ごと`;
+            default: return '単発';
+        }
+    }
+
+    function reminderLabel(task) {
+        return task.reminderEnabled ? `${task.reminderEveryHours || 2}時間ごと通知` : '通知なし';
+    }
+
+    function renderCalendar() {
+        const base = new Date(state.currentDate.getFullYear(), state.currentDate.getMonth(), 1);
+        monthLabel.textContent = `${base.getFullYear()}年 ${base.getMonth() + 1}月`;
+        const firstCell = new Date(base);
+        firstCell.setDate(1 - base.getDay());
+        const todayStr = formatDateLocal(new Date());
+        const selectedStr = state.selectedDate;
+        calendarGrid.innerHTML = '';
+
+        for (let i = 0; i < 42; i++) {
+            const current = new Date(firstCell);
+            current.setDate(firstCell.getDate() + i);
+            const dateStr = formatDateLocal(current);
+            const tasks = getTasksForDate(dateStr);
+
+            const cell = document.createElement('button');
+            cell.type = 'button';
+            cell.className = 'calendar-day';
+            if (current.getMonth() !== base.getMonth()) cell.classList.add('is-outside');
+            if (dateStr === todayStr) cell.classList.add('is-today');
+            if (dateStr === selectedStr) cell.classList.add('is-selected');
+
+            cell.innerHTML = `
+                <div class="calendar-day-top">
+                    <span class="calendar-day-number">${current.getDate()}</span>
+                    ${tasks.length ? `<span class="calendar-count">${tasks.length}</span>` : ''}
+                </div>
+                <div class="calendar-preview-list">
+                    ${tasks.slice(0, 3).map(task => `<div class="calendar-preview-item">${escapeHtml(task.time ? `${task.time} ` : '')}${escapeHtml(task.title)}</div>`).join('')}
+                </div>
+            `;
+            cell.addEventListener('click', () => {
+                state.selectedDate = dateStr;
+                refs.taskDate.value = dateStr;
+                persist();
+                renderAll();
+            });
+            calendarGrid.appendChild(cell);
+        }
+    }
+
+    function renderSelectedTasks() {
+        selectedDateLabel.textContent = formatDateJP(state.selectedDate);
+        const tasks = getTasksForDate(state.selectedDate);
+        if (tasks.length === 0) {
+            selectedTaskList.innerHTML = '<div class="calendar-empty">この日のタスクはまだありません。</div>';
+            return;
         }
 
-        function renderSelectedDateTasks() {
-            const dateStr = selectedDate || todayStr;
-            els.selectedDateLabel.textContent = formatHumanDate(new Date(`${dateStr}T00:00:00`));
-            const list = getTasksForDate(dateStr);
-            els.selectedTaskList.innerHTML = '';
-            if (list.length === 0) {
-                els.selectedTaskList.innerHTML = '<div class="empty-note">この日に登録されたタスクはありません。下のフォームから追加できます。</div>';
-                return;
-            }
-            list.forEach(task => els.selectedTaskList.appendChild(createTaskCard(task, { context: 'selected' })));
-        }
-
-        function createTaskCard(task, options = {}) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'task-item';
-
-            const recurrenceLabel = getRecurrenceLabel(task);
-            const reminderLabel = task.reminderEnabled ? `${task.reminderHours}時間ごと` : '通知OFF';
-            const completedLabel = task.completed ? '完了済み' : '未完了';
-
-            wrapper.innerHTML = `
-            <div class="task-item-header">
-                <div>
-                    <div class="task-title">${escapeHtml(task.title)}</div>
-                    <div class="task-body">
-                        ${task.time ? `時刻: ${escapeHtml(task.time)}<br>` : ''}
-                        ${task.reminderText ? `通知: ${escapeHtml(task.reminderText)}<br>` : ''}
-                        ${task.memo ? `${escapeHtml(task.memo).replace(/\n/g, '<br>')}` : 'メモなし'}
+        selectedTaskList.innerHTML = tasks.map(task => {
+            const classes = ['calendar-task-card'];
+            if (task.autoGenerated) classes.push('auto-generated');
+            if (state.dueTaskIds.has(task.id)) classes.push('reminder-due');
+            return `
+                <div class="${classes.join(' ')}">
+                    <div class="calendar-task-head">
+                        <div>
+                            <div class="calendar-task-title">${escapeHtml(task.title)}</div>
+                            ${task.description ? `<div style="font-size:.88rem; color:#475569; margin-top:4px;">${escapeHtml(task.description)}</div>` : ''}
+                        </div>
+                        <div style="font-size:.8rem; color:#64748b; white-space:nowrap;">${task.time || '終日'}</div>
+                    </div>
+                    <div class="calendar-meta">
+                        <span>${recurrenceLabel(task)}</span>
+                        <span>${reminderLabel(task)}</span>
+                        ${task.autoGenerated ? '<span>時間割連携</span>' : ''}
+                        ${task.completedAt ? `<span>最終完了: ${new Date(task.completedAt).toLocaleString('ja-JP')}</span>` : ''}
+                    </div>
+                    <div class="calendar-task-actions">
+                        <button type="button" class="btn-done" data-action="done" data-id="${task.id}">行った</button>
+                        <button type="button" class="btn-edit" data-action="edit" data-id="${task.id}">編集</button>
+                        <button type="button" class="btn-delete" data-action="delete" data-id="${task.id}">削除</button>
                     </div>
                 </div>
-                <div class="task-chip">${escapeHtml(completedLabel)}</div>
-            </div>
-            <div class="summary-meta">
-                <span class="task-chip">${escapeHtml(recurrenceLabel)}</span>
-                <span class="task-chip">${escapeHtml(reminderLabel)}</span>
-                <span class="task-chip">開始日 ${escapeHtml(task.date)}</span>
-            </div>
-        `;
+            `;
+        }).join('');
 
-            const controls = document.createElement('div');
-            controls.className = 'task-controls';
-
-            const editBtn = createActionButton('編集', 'secondary', () => {
-                openModal(getTaskAnchorDate(task));
-                fillForm(task);
+        selectedTaskList.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const task = state.tasks.find(t => t.id === btn.dataset.id);
+                if (!task) return;
+                const action = btn.dataset.action;
+                if (action === 'done') {
+                    task.lastDoneAt = new Date().toISOString();
+                    task.completedAt = null;
+                    state.dueTaskIds.delete(task.id);
+                    saveTask(task);
+                    renderAll();
+                } else if (action === 'edit') {
+                    fillForm(task);
+                } else if (action === 'delete') {
+                    deleteTask(task.id);
+                }
             });
-            controls.appendChild(editBtn);
+        });
+    }
 
-            const doneBtn = createActionButton('行った', 'success', () => {
-                markTaskDone(task.id);
+    function renderTodaySummary() {
+        const todayTasks = getTodayTasks();
+        const dueNow = todayTasks.filter(task => state.dueTaskIds.has(task.id));
+        todaySummaryChip.textContent = `本日 ${todayTasks.length}件 / 要通知 ${dueNow.length}件`;
+
+        if (todayTasks.length === 0) {
+            calendarBannerTitle.textContent = '本日の登録タスクはありません';
+            calendarBannerBody.textContent = '日付をタップして予定を追加できます。時間割連携対象の授業があれば自動生成されます。';
+            return;
+        }
+
+        calendarBannerTitle.textContent = `本日のタスク ${todayTasks.length} 件`; 
+        const preview = todayTasks.slice(0, 3).map(task => `${task.time || '終日'} ${task.title}`).join(' / ');
+        calendarBannerBody.textContent = dueNow.length > 0
+            ? `要通知 ${dueNow.length} 件。${preview}`
+            : preview;
+    }
+
+    function escapeHtml(value) {
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function applyLayout(layout) {
+        shell.dataset.layout = layout;
+        shell.classList.remove('layout-auto', 'layout-desktop', 'layout-mobile');
+        shell.classList.add(`layout-${layout}`);
+        document.querySelectorAll('#layoutSwitcher button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.layout === layout);
+        });
+        persist();
+    }
+
+    function registerLayoutEvents() {
+        const saved = state.ui.layoutMode || 'auto';
+        applyLayout(saved);
+        document.querySelectorAll('#layoutSwitcher button').forEach(btn => {
+            btn.addEventListener('click', () => applyLayout(btn.dataset.layout));
+        });
+    }
+
+    function inferCurrentTerm(date = new Date()) {
+        const month = date.getMonth() + 1;
+        if (month >= 4 && month <= 9) return '前期';
+        return '後期';
+    }
+
+    function periodRange(periods) {
+        const min = Math.min(...periods);
+        const max = Math.max(...periods);
+        const start = PERIOD_TO_TIME[min]?.start || '09:00';
+        const end = PERIOD_TO_TIME[max]?.end || '10:00';
+        return { start, end, label: `${min}-${max}限` };
+    }
+
+    function syncTimetableToTodayTasks() {
+        const subjects = safeRead(TIMETABLE_SUBJECTS_KEY, []);
+        const settings = safeRead(TIMETABLE_SETTINGS_KEY, {});
+        const now = new Date();
+        const todayDateStr = formatDateLocal(now);
+        const weekday = now.getDay();
+        if (weekday === 0 || weekday === 6) return;
+
+        const term = settings.term || inferCurrentTerm(now);
+        const todaySubjects = subjects.filter(subject => {
+            return subject.term === term && Number(subject.day) === weekday;
+        });
+
+        todaySubjects.forEach(subject => {
+            const stamp = `tt_${subject.id}_${todayDateStr}`;
+            const exists = state.tasks.some(task => task.autoGeneratedStamp === stamp);
+            if (exists) return;
+            const slot = periodRange(subject.periods || [1]);
+            state.tasks.push({
+                id: uid(),
+                title: `授業: ${subject.name}`,
+                description: `時間割から自動生成 / ${term} ${DAYS[weekday]}曜 ${slot.label} / ${subject.credits || 0}単位`,
+                date: todayDateStr,
+                time: slot.start,
+                recurrence: 'none',
+                intervalDays: 1,
+                reminderEnabled: true,
+                reminderEveryHours: 2,
+                lastDoneAt: null,
+                completedAt: null,
+                autoGenerated: true,
+                autoGeneratedStamp: stamp
             });
-            controls.appendChild(doneBtn);
+        });
+        persist();
+    }
 
-            const deleteBtn = createActionButton('削除', 'danger', () => {
-                tasks = tasks.filter(item => item.id !== task.id);
-                persistTasks();
-                refreshAll();
-            });
-            controls.appendChild(deleteBtn);
 
-            if (options.context === 'today' || options.context === 'due') {
-                const openBtn = createActionButton('日付を開く', 'secondary', () => {
-                    selectedDate = getTaskAnchorDate(task) || task.date;
-                    currentView = new Date(`${selectedDate}T00:00:00`);
-                    currentView = new Date(currentView.getFullYear(), currentView.getMonth(), 1);
-                    saveUiState();
-                    refreshAll();
-                    openModal(selectedDate);
+    function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - base64String.length % 4) % 4);
+        const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+        const rawData = atob(base64);
+        return Uint8Array.from([...rawData].map(char => char.charCodeAt(0)));
+    }
+
+    async function subscribePushIfConfigured() {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return { ok: false, reason: 'unsupported' };
+        const vapidPublicKey = localStorage.getItem('push_vapid_public_key') || '';
+        if (!vapidPublicKey) return { ok: false, reason: 'missing_vapid_key' };
+        const registration = window.__appServiceWorkerRegistration || await navigator.serviceWorker.getRegistration();
+        if (!registration) return { ok: false, reason: 'sw_missing' };
+        const existing = await registration.pushManager.getSubscription();
+        if (existing) return { ok: true, subscription: existing, already: true };
+        const subscription = await registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(vapidPublicKey)
+        });
+        return { ok: true, subscription, already: false };
+    }
+
+    async function showNotification(title, body, tag = 'calendar-reminder') {
+        if (!('Notification' in window)) return;
+        if (Notification.permission !== 'granted') return;
+
+        try {
+            const registration = window.__appServiceWorkerRegistration || await navigator.serviceWorker.getRegistration();
+            if (registration) {
+                await registration.showNotification(title, {
+                    body,
+                    tag,
+                    renotify: true,
+                    data: { url: './index.html' }
                 });
-                controls.appendChild(openBtn);
-            }
-
-            wrapper.appendChild(controls);
-            return wrapper;
-        }
-
-        function createActionButton(label, flavor, onClick) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `calendar-btn ${flavor}`;
-            btn.textContent = label;
-            btn.addEventListener('click', onClick);
-            return btn;
-        }
-
-        function openModal(dateStr) {
-            selectedDate = dateStr || selectedDate || todayStr;
-            els.modal.classList.add('show');
-            renderSelectedDateTasks();
-            saveUiState();
-        }
-
-        function closeModal() {
-            els.modal.classList.remove('show');
-        }
-
-        function resetFormForDate(dateStr) {
-            els.modalTitle.textContent = 'タスクを追加';
-            els.taskId.value = '';
-            els.taskTitle.value = '';
-            els.taskMemo.value = '';
-            els.taskDate.value = dateStr || todayStr;
-            els.taskTime.value = '';
-            els.recurrence.value = 'none';
-            els.intervalDays.value = 1;
-            els.reminderHours.value = 2;
-            els.reminderText.value = '';
-            els.reminderEnabled.checked = true;
-            els.completed.checked = false;
-            els.deleteBtn.style.display = 'none';
-        }
-
-        function fillForm(task) {
-            els.modalTitle.textContent = 'タスクを編集';
-            els.taskId.value = task.id;
-            els.taskTitle.value = task.title;
-            els.taskMemo.value = task.memo || '';
-            els.taskDate.value = task.date;
-            els.taskTime.value = task.time || '';
-            els.recurrence.value = task.recurrence || 'none';
-            els.intervalDays.value = task.intervalDays || 1;
-            els.reminderHours.value = task.reminderHours || 2;
-            els.reminderText.value = task.reminderText || '';
-            els.reminderEnabled.checked = task.reminderEnabled !== false;
-            els.completed.checked = !!task.completed;
-            els.deleteBtn.style.display = 'inline-block';
-        }
-
-        function saveTaskFromForm() {
-            const id = els.taskId.value || createId();
-            const existing = tasks.find(task => task.id === id);
-            const base = existing || {};
-            const reminderHours = Math.max(1, Number(els.reminderHours.value || 2));
-            const intervalDays = Math.max(1, Number(els.intervalDays.value || 1));
-            const completed = els.completed.checked;
-            const nowIso = new Date().toISOString();
-
-            const task = {
-                id,
-                title: els.taskTitle.value.trim(),
-                memo: els.taskMemo.value.trim(),
-                date: els.taskDate.value,
-                time: els.taskTime.value,
-                recurrence: els.recurrence.value,
-                intervalDays,
-                reminderHours,
-                reminderText: els.reminderText.value.trim() || els.taskTitle.value.trim(),
-                reminderEnabled: els.reminderEnabled.checked,
-                completed,
-                createdAt: base.createdAt || nowIso,
-                updatedAt: nowIso,
-                lastDoneAt: completed
-                    ? nowIso
-                    : (base.lastDoneAt || nowIso),
-                lastReminderAt: base.lastReminderAt || null
-            };
-
-            if (!task.title) {
-                alert('タスク名を入力してください。');
                 return;
             }
-
-            if (!task.date) {
-                alert('対象日を入力してください。');
-                return;
-            }
-
-            if (existing) {
-                Object.assign(existing, task);
-            } else {
-                tasks.push(task);
-            }
-
-            persistTasks();
-            selectedDate = task.date;
-            currentView = new Date(`${task.date}T00:00:00`);
-            currentView = new Date(currentView.getFullYear(), currentView.getMonth(), 1);
-            resetFormForDate(task.date);
-            refreshAll();
+        } catch (error) {
+            console.warn('SW notification failed, fallback to page notification.', error);
         }
 
-        function markTaskDone(taskId) {
-            const task = tasks.find(item => item.id === taskId);
-            if (!task) return;
-            const nowIso = new Date().toISOString();
-            task.completed = true;
-            task.lastDoneAt = nowIso;
-            task.lastReminderAt = null;
-            task.updatedAt = nowIso;
-            persistTasks();
-            showBanner(`「${task.title}」を実施済みにしました。ここから ${task.reminderHours} 時間後に次回周期を再開します。`);
-            refreshAll();
+        new Notification(title, { body, tag });
+    }
+
+    async function requestNotificationPermission() {
+        if (!('Notification' in window)) {
+            alert('このブラウザは通知に対応していません。');
+            return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+            alert('通知が許可されませんでした。ブラウザ設定を確認してください。');
+            return;
         }
 
-        function getTasksForDate(dateStr) {
-            return tasks
-                .filter(task => occursOnDate(task, dateStr))
-                .sort(sortTaskByDateTime);
+        const pushResult = await subscribePushIfConfigured();
+        if (pushResult.ok) {
+            alert(pushResult.already
+                ? '通知を有効化しました。Push購読は既に登録済みです。'
+                : '通知を有効化しました。Push購読を作成しました。購読情報はサーバーへ送信して利用してください。');
+            console.log('Push subscription:', JSON.stringify(pushResult.subscription));
+            return;
         }
 
-        function getDueReminderTasks() {
-            const nowDate = new Date();
-            return tasks
-                .filter(task => isReminderDue(task, nowDate))
-                .sort(sortTaskByDateTime);
+        if (pushResult.reason === 'missing_vapid_key') {
+            alert('通知を有効化しました。Push API を完全利用するには localStorage の push_vapid_public_key に公開鍵を設定し、購読情報をサーバーへ送信してください。');
+        } else {
+            alert('通知を有効化しました。Push 購読はこの環境では未完了です。');
         }
+    }
 
-        function occursOnDate(task, dateStr) {
-            if (!task.date) return false;
-            if (task.recurrence === 'none' || !task.recurrence) {
-                return task.date === dateStr;
-            }
-
-            const baseDate = startOfDay(new Date(`${task.date}T00:00:00`));
-            const targetDate = startOfDay(new Date(`${dateStr}T00:00:00`));
-            if (targetDate < baseDate) return false;
-
-            const diffDays = Math.floor((targetDate - baseDate) / 86400000);
-
-            switch (task.recurrence) {
-                case 'daily':
-                    return true;
-                case 'weekly':
-                    return diffDays % 7 === 0;
-                case 'monthly':
-                    return targetDate.getDate() === baseDate.getDate();
-                case 'custom_days':
-                    return diffDays % Math.max(1, Number(task.intervalDays || 1)) === 0;
-                default:
-                    return task.date === dateStr;
-            }
-        }
-
-        function isReminderDue(task, nowDate) {
-            if (!task.reminderEnabled) return false;
-            const anchorDate = getTaskAnchorDate(task, nowDate);
-            if (!anchorDate) return false;
-
-            const reminderText = task.reminderText || task.title;
-            if (!reminderText) return false;
-
-            const intervalMs = Math.max(1, Number(task.reminderHours || 2)) * 60 * 60 * 1000;
-            const lastDone = task.lastDoneAt ? new Date(task.lastDoneAt) : new Date(`${task.date}T00:00:00`);
-            const nextDue = new Date(lastDone.getTime() + intervalMs);
-            if (nowDate < nextDue) return false;
-
-            const lastReminder = task.lastReminderAt ? new Date(task.lastReminderAt) : null;
-            if (lastReminder && (nowDate - lastReminder) < intervalMs) return false;
-
-            return true;
-        }
-
-        function getTaskAnchorDate(task, referenceDate = new Date()) {
-            const refStr = formatDateLocal(referenceDate);
-            return occursOnDate(task, refStr) ? refStr : null;
-        }
-
-        function runReminderCheck() {
-            const nowDate = new Date();
-            const dueTasks = tasks.filter(task => isReminderDue(task, nowDate));
-            if (dueTasks.length === 0) {
-                renderTodayPanel();
-                return;
-            }
-
-            dueTasks.forEach(task => {
-                task.lastReminderAt = nowDate.toISOString();
-                task.completed = false;
-                sendTaskNotification(task, 'reminder');
-            });
-            persistTasks();
-            renderTodayPanel();
-            showBanner(`リマインド ${dueTasks.length} 件を通知しました。実施後は「行った」で周期を再開してください。`);
-        }
-
-        function requestTodaySummaryNotification() {
-            const alreadyShownFor = notificationState.todaySummaryDate;
-            const todayTasks = getTasksForDate(todayStr);
-            if (alreadyShownFor === todayStr) return;
-
-            notificationState.todaySummaryDate = todayStr;
-            saveNotificationState();
-
-            if (todayTasks.length === 0) {
-                showBanner('本日の登録タスクはありません。');
-                return;
-            }
-
-            const names = todayTasks.slice(0, 3).map(task => task.title).join(' / ');
-            const more = todayTasks.length > 3 ? ` ほか${todayTasks.length - 3}件` : '';
-            const message = `本日の予定: ${names}${more}`;
-            showBanner(message);
-            sendBrowserNotification('本日の予定があります', message);
-        }
-
-        function sendTaskNotification(task, mode) {
-            const title = mode === 'reminder' ? '周期リマインド' : '本日の予定';
-            const body = `${task.reminderText || task.title}（${task.title}）`;
-            sendBrowserNotification(title, body);
-        }
-
-        function sendBrowserNotification(title, body) {
-            if ('Notification' in window && Notification.permission === 'granted') {
-                try {
-                    new Notification(title, { body });
-                } catch (error) {
-                    console.warn('Notification failed:', error);
+    async function reminderSweep() {
+        const now = new Date();
+        state.dueTaskIds.clear();
+        const tasksForToday = getTodayTasks();
+        for (const task of tasksForToday) {
+            if (isReminderDue(task, now)) {
+                state.dueTaskIds.add(task.id);
+                const lastNotifiedAt = task.lastNotifiedAt ? new Date(task.lastNotifiedAt) : null;
+                const enoughElapsed = !lastNotifiedAt || (now - lastNotifiedAt) >= Math.min(15 * 60 * 1000, getReminderMillis(task));
+                if (enoughElapsed) {
+                    task.lastNotifiedAt = now.toISOString();
+                    await showNotification(`リマインダー: ${task.title}`, `${task.time || '終日'} / ${task.description || '登録したタスクを確認してください。'}`, `task_${task.id}`);
+                    saveTask(task);
                 }
             }
         }
+        state.noti.lastSweepAt = now.toISOString();
+        persist();
+        renderTodaySummary();
+        renderSelectedTasks();
+    }
 
-        function normalizeTasks() {
-            let changed = false;
-            tasks = tasks.map(task => {
-                const normalized = {
-                    id: task.id || createId(),
-                    title: task.title || '無題タスク',
-                    memo: task.memo || '',
-                    date: task.date || todayStr,
-                    time: task.time || '',
-                    recurrence: task.recurrence || 'none',
-                    intervalDays: Math.max(1, Number(task.intervalDays || 1)),
-                    reminderHours: Math.max(1, Number(task.reminderHours || 2)),
-                    reminderText: task.reminderText || task.title || 'リマインド',
-                    reminderEnabled: task.reminderEnabled !== false,
-                    completed: !!task.completed,
-                    createdAt: task.createdAt || new Date().toISOString(),
-                    updatedAt: task.updatedAt || new Date().toISOString(),
-                    lastDoneAt: task.lastDoneAt || task.createdAt || new Date().toISOString(),
-                    lastReminderAt: task.lastReminderAt || null
-                };
-                if (JSON.stringify(normalized) !== JSON.stringify(task)) changed = true;
-                return normalized;
-            });
-            if (changed) persistTasks();
+    function renderAll() {
+        renderCalendar();
+        renderSelectedTasks();
+        renderTodaySummary();
+    }
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        state.currentDate = new Date(state.currentDate.getFullYear(), state.currentDate.getMonth() - 1, 1);
+        persist();
+        renderCalendar();
+    });
+
+    document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        state.currentDate = new Date(state.currentDate.getFullYear(), state.currentDate.getMonth() + 1, 1);
+        persist();
+        renderCalendar();
+    });
+
+    document.getElementById('backToTodayBtn').addEventListener('click', () => {
+        const now = new Date();
+        state.currentDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        state.selectedDate = formatDateLocal(now);
+        refs.taskDate.value = state.selectedDate;
+        persist();
+        renderAll();
+    });
+
+    document.getElementById('enableNotificationBtn').addEventListener('click', requestNotificationPermission);
+    document.getElementById('testNotificationBtn').addEventListener('click', async () => {
+        await showNotification('通知テスト', 'Service Worker 経由の通知表示テストです。');
+    });
+
+    document.getElementById('resetTaskBtn').addEventListener('click', resetForm);
+
+    taskForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const task = {
+            id: state.editingId || uid(),
+            title: refs.taskTitle.value.trim(),
+            description: refs.taskDescription.value.trim(),
+            date: refs.taskDate.value,
+            time: refs.taskTime.value,
+            recurrence: refs.taskRecurrence.value,
+            intervalDays: Number(refs.taskIntervalDays.value || 1),
+            reminderEnabled: refs.taskReminderEnabled.value === 'on',
+            reminderEveryHours: Number(refs.taskReminderEveryHours.value || 2),
+            lastDoneAt: null,
+            completedAt: null,
+            autoGenerated: false,
+            autoGeneratedStamp: null
+        };
+
+        const existing = state.tasks.find(t => t.id === task.id);
+        if (existing) {
+            task.lastDoneAt = existing.lastDoneAt;
+            task.completedAt = existing.completedAt;
+            task.autoGenerated = existing.autoGenerated;
+            task.autoGeneratedStamp = existing.autoGeneratedStamp;
+            task.lastNotifiedAt = existing.lastNotifiedAt || null;
+        } else {
+            task.lastNotifiedAt = null;
         }
 
-        function persistTasks() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-            saveUiState();
-        }
+        saveTask(task);
+        state.selectedDate = task.date;
+        refs.taskDate.value = task.date;
+        resetForm();
+        renderAll();
+    });
 
-        function saveUiState() {
-            localStorage.setItem(UI_KEY, JSON.stringify({
-                viewDate: currentView.toISOString(),
-                selectedDate
-            }));
-        }
+    refs.taskDate.value = state.selectedDate;
+    syncTimetableToTodayTasks();
+    registerLayoutEvents();
+    renderAll();
+    resetForm();
+    reminderSweep();
+    window.__calendarReminderInterval && clearInterval(window.__calendarReminderInterval);
+    window.__calendarReminderInterval = setInterval(reminderSweep, 60 * 1000);
 
-        function saveNotificationState() {
-            localStorage.setItem(NOTIFICATION_STATE_KEY, JSON.stringify(notificationState));
-        }
-
-        function loadTasks() {
-            return loadJson(STORAGE_KEY, []);
-        }
-
-        function loadJson(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (error) {
-                console.warn(`${key} parse failed`, error);
-                return fallback;
+    if (navigator.serviceWorker) {
+        navigator.serviceWorker.addEventListener('message', (event) => {
+            if (event.data?.type === 'OPEN_FROM_NOTIFICATION') {
+                localStorage.setItem('selectedFeature', 'calendar');
             }
-        }
-
-        function showBanner(message) {
-            els.banner.textContent = message;
-            els.banner.classList.add('show');
-        }
-
-        function updateNotifyButton() {
-            if (!('Notification' in window)) {
-                els.notifyBtn.textContent = '通知未対応';
-                els.notifyBtn.disabled = true;
-                return;
-            }
-            const permission = Notification.permission;
-            if (permission === 'granted') {
-                els.notifyBtn.textContent = '通知許可済み';
-            } else if (permission === 'denied') {
-                els.notifyBtn.textContent = '通知ブロック中';
-            } else {
-                els.notifyBtn.textContent = '通知を有効化';
-            }
-        }
-
-        function sortTaskByDateTime(a, b) {
-            const aKey = `${a.date} ${a.time || '99:99'}`;
-            const bKey = `${b.date} ${b.time || '99:99'}`;
-            return aKey.localeCompare(bKey, 'ja');
-        }
-
-        function formatDateLocal(date) {
-            const y = date.getFullYear();
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const d = String(date.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function formatHumanDate(date) {
-            const week = ['日', '月', '火', '水', '木', '金', '土'];
-            return `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日（${week[date.getDay()]}）`;
-        }
-
-        function startOfDay(date) {
-            return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        }
-
-        function createId() {
-            return `task_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-        }
-
-        function getRecurrenceLabel(task) {
-            switch (task.recurrence) {
-                case 'daily': return '毎日';
-                case 'weekly': return '毎週';
-                case 'monthly': return '毎月';
-                case 'custom_days': return `${task.intervalDays}日ごと`;
-                default: return '単発';
-            }
-        }
-
-        function escapeHtml(value) {
-            return String(value)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-    })();
+        });
+    }
+})();
 </script>

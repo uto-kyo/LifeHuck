@@ -1,0 +1,9 @@
+{
+  "name": "統合ライフハックツール",
+  "short_name": "LifeHackTool",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F5F7FA",
+  "theme_color": "#FF7043",
+  "description": "大学生活向けの統合ライフハックSPA"
+}
